@@ -1,0 +1,109 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DENDEN's Website</title>
+
+  <style>
+    body {
+      background: peachpuff;
+      text-align: center;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .heading {
+      border: 3px solid pink;
+      background-color: lightgray;
+      color: saddlebrown;
+      padding: 10px;
+    }
+
+    .glass img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .yes-btn, .no-btn {
+      padding: 20px 44px;
+      margin: 20px;
+      font-size: 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      color: white;
+    }
+
+    .yes-btn { background-color: #4CAF50; }
+    .no-btn { background-color: #f44336; }
+
+    .content {
+      display: none;
+      margin-top: 20px;
+    }
+
+    video {
+      max-width: 100%;
+      height: auto;
+      background: peachpuff;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="glass">
+    <img src="cat.jpeg" alt="cat background">
+  </div>
+
+  <h1 class="heading">🐾🐱 Cats! 🐱🐾</h1>
+  <h1>Do you wanna learn about <b>CATS?</b> 🥰🥰🥰</h1>
+
+  <button id="yesBtn" class="yes-btn" onclick="showYes()">Yes</button>
+  <button id="noBtn" class="no-btn" onclick="showNo()">No</button>
+
+  <div id="yesContent" class="content">
+    <h2>YEYYY!!!🤩🤩</h2>
+    <video id="yesVideo" src="How.mp4" controls></video>
+  </div>
+
+  <div id="noContent" class="content">
+    <h2>Aww...ok..😿</h2>
+    <video id="noVideo" src="Sad.mp4" controls></video>
+  </div>
+
+  <script>
+    function showYes() {
+      const yesVideo = document.getElementById("yesVideo");
+      const noVideo = document.getElementById("noVideo");
+
+      document.getElementById("yesContent").style.display = "block";
+      document.getElementById("noContent").style.display = "none";
+      document.getElementById("noBtn").style.display = "none";
+
+      noVideo.pause();
+      noVideo.currentTime = 0;
+
+      yesVideo.currentTime = 0;
+      yesVideo.play();
+    }
+
+    function showNo() {
+      const yesVideo = document.getElementById("yesVideo");
+      const noVideo = document.getElementById("noVideo");
+
+      document.getElementById("noContent").style.display = "block";
+      document.getElementById("yesContent").style.display = "none";
+      document.getElementById("yesBtn").style.display = "none";
+
+      yesVideo.pause();
+      yesVideo.currentTime = 0;
+
+      noVideo.currentTime = 0;
+      noVideo.play();
+    }
+  </script>
+
+</body>
+</html>
